@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 Not Found</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0f0c29; /* Темный космический градиент */
+        background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        font-family: "Montserrat", sans-serif;
+        color: white;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .error-container {
+        text-align: center;
+        position: relative;
+      }
+
+      #error-code {
+        font-size: 15rem;
+        margin: 0;
+        letter-spacing: 15px;
+        background: linear-gradient(to bottom, #fff, #667eea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: transform 0.1s ease-out;
+      }
+
+      .btn-home {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 35px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: 0.3s;
+      }
+
+      .btn-home:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      /* Плавающие круги на фоне */
+      .circle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        z-index: -1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-container">
+      <div class="bg-elements">
+        <span class="circle"></span>
+        <span class="circle"></span>
+        <span class="circle"></span>
+      </div>
+      <div class="content">
+        <h1 id="error-code">404</h1>
+        <h2>Oops! This page does not exist</h2>
+        <a href="/" class="btn-home">Return Home</a>
+      </div>
+    </div>
+    <script>
+      // Эффект параллакса для заголовка 404
+      document.addEventListener("mousemove", (e) => {
+        const errorCode = document.getElementById("error-code");
+        const x = (window.innerWidth / 2 - e.pageX) / 20;
+        const y = (window.innerHeight / 2 - e.pageY) / 20;
+
+        errorCode.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+      });
+
+      // Генерация случайных плавающих элементов
+      function createCircles() {
+        const bg = document.querySelector(".bg-elements");
+        for (let i = 0; i < 15; i++) {
+          const circle = document.createElement("span");
+          circle.classList.add("circle");
+          let size = Math.random() * 100 + 20;
+          circle.style.width = `${size}px`;
+          circle.style.height = `${size}px`;
+          circle.style.left = `${Math.random() * 100}%`;
+          circle.style.top = `${Math.random() * 100}%`;
+          bg.appendChild(circle);
+        }
+      }
+      createCircles();
+    </script>
+  </body>
+</html>

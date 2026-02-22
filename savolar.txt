@@ -1,0 +1,1 @@
+1.Framework — bu “tayyor karkas”,Node.js framework chunki Routing tizimini beradi Middleware mexanizmini beradi HTTP serverni soddalashtiradi Tayyor arxitektura beradi
